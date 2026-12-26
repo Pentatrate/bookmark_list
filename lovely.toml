@@ -1,0 +1,27 @@
+[manifest]
+dump_lua = true
+priority = 0
+version = "1.0.0"
+
+# Menu in editor ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''if self.goToBeatDialogue then'''
+payload = '''utilitools.files.bookmark_list.bookmarkList(window_flag, inputFlag)'''
+position = "before"
+target = "states/Editor.lua"
+times = 1
+
+# The funny ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''function basestate.load(name)'''
+payload = '''
+	if name == "Mods" then
+		rawset(mods.bookmark_list, "icon", love.graphics.newImage(mods.bookmark_list.path .. "/the_funny/" .. tostring(mods.overdetailed_events_golden and mods.overdetailed_events_golden.enabled or false) .. ".png"))
+	end'''
+position = "after"
+target = "lib/basestate.lua"
+times = 1
